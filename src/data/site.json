@@ -4,7 +4,7 @@
   "tagline": "",
   "description": "",
   "url": "https://chapbook-test-cafe.pages.dev/",
-  "defaultTheme": "table",
+  "defaultTheme": "shopfront",
   "postBadges": "icon",
   "core": "tori",
   "nav": [
