@@ -17,6 +17,10 @@
       "href": "/contact/",
       "label": "Contact",
       "primary": true
+    },
+    {
+      "href": "/menu/",
+      "label": "Menu"
     }
   ],
   "socials": {
@@ -30,5 +34,64 @@
   "contact": {
     "endpoint": ""
   },
-  "nameSet": true
+  "nameSet": true,
+  "professional": {
+    "phone": "01632 960 789",
+    "location": "22 Quay Street, Ashbury AB12 4EF",
+    "hours": "Mon closed\nTue to Fri 8am to 4pm\nSat 9am to 4pm\nSun 10am to 2pm",
+    "services": [
+      {
+        "id": "table-menu-daily-flatbread-whipped-feta",
+        "name": "Bacon roll",
+        "price": "£4.50"
+      },
+      {
+        "id": "table-menu-daily-burrata-blood-orange-ba",
+        "name": "Porridge, berries, honey",
+        "price": "£5.20"
+      },
+      {
+        "id": "table-menu-daily-prawn-noodles-chilli-an",
+        "name": "Full breakfast",
+        "price": "£9.80"
+      },
+      {
+        "id": "table-menu-daily-grilled-salmon-green-sa",
+        "name": "Eggs on toast",
+        "price": "£6.50"
+      },
+      {
+        "id": "table-menu-daily-slow-lamb-white-beans",
+        "name": "Granola and yoghurt",
+        "price": "£4.80"
+      },
+      {
+        "id": "table-menu-daily-roast-squash-brown-butt",
+        "name": "Mushrooms on sourdough",
+        "price": "£7.20"
+      },
+      {
+        "id": "table-menu-daily-chocolate-pot-sea-salt",
+        "name": "Carrot cake",
+        "price": "£3.80"
+      },
+      {
+        "id": "table-menu-daily-lemon-tart",
+        "name": "Lemon tart",
+        "price": "£6",
+        "sample": true
+      },
+      {
+        "id": "table-menu-daily-flat-white",
+        "name": "Flat white",
+        "price": "£3.40",
+        "sample": true
+      },
+      {
+        "id": "table-menu-daily-glass-of-house-wine",
+        "name": "Fresh orange juice",
+        "price": "£2.90"
+      }
+    ]
+  }
 }

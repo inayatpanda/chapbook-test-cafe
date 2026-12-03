@@ -1,0 +1,164 @@
+{
+  "v": 1,
+  "title": "Menu",
+  "slug": "menu",
+  "menu": {
+    "show": true,
+    "label": ""
+  },
+  "description": "",
+  "template": "table-menu-daily",
+  "look": {
+    "motion": {
+      "scroll": "rise",
+      "buttons": "lift",
+      "pace": "calm",
+      "count": true,
+      "preset": "gentle"
+    }
+  },
+  "blocks": [
+    {
+      "id": "nv737tbn8z",
+      "type": "hero",
+      "role": "hero",
+      "variant": "minimal",
+      "style": {
+        "bg": "none",
+        "width": "normal",
+        "space": "s",
+        "align": "centre"
+      },
+      "data": {
+        "heading": "Menu",
+        "intro": "Breakfast and lunch, every day but Monday."
+      },
+      "sample": true,
+      "origin": "table-menu-daily/hero"
+    },
+    {
+      "id": "nv7382awx0",
+      "type": "services",
+      "role": "services",
+      "variant": "menu",
+      "style": {
+        "bg": "none",
+        "width": "normal",
+        "space": "m",
+        "align": "left"
+      },
+      "data": {
+        "heading": "Breakfast",
+        "items": [
+          {
+            "id": "i1",
+            "service": "table-menu-daily-flatbread-whipped-feta"
+          },
+          {
+            "id": "i2",
+            "service": "table-menu-daily-burrata-blood-orange-ba"
+          },
+          {
+            "id": "i3",
+            "service": "table-menu-daily-prawn-noodles-chilli-an"
+          },
+          {
+            "id": "i4",
+            "service": "table-menu-daily-grilled-salmon-green-sa"
+          },
+          {
+            "id": "i5",
+            "service": "table-menu-daily-slow-lamb-white-beans"
+          },
+          {
+            "id": "i6",
+            "service": "table-menu-daily-roast-squash-brown-butt",
+            "description": "Vegan without the butter."
+          }
+        ]
+      },
+      "sample": true,
+      "origin": "table-menu-daily/services"
+    },
+    {
+      "id": "nv738b12i1",
+      "type": "services",
+      "role": "extras",
+      "variant": "menu",
+      "style": {
+        "bg": "tint",
+        "width": "normal",
+        "space": "m",
+        "align": "left"
+      },
+      "data": {
+        "heading": "Cakes and drinks",
+        "items": [
+          {
+            "id": "i1",
+            "service": "table-menu-daily-chocolate-pot-sea-salt"
+          },
+          {
+            "id": "i2",
+            "service": "table-menu-daily-lemon-tart"
+          },
+          {
+            "id": "i3",
+            "service": "table-menu-daily-flat-white"
+          },
+          {
+            "id": "i4",
+            "service": "table-menu-daily-glass-of-house-wine"
+          }
+        ]
+      },
+      "sample": true,
+      "origin": "table-menu-daily/extras"
+    },
+    {
+      "id": "nv7389u212",
+      "type": "notice",
+      "role": "notice",
+      "variant": "ribbon",
+      "style": {
+        "bg": "none",
+        "width": "normal",
+        "space": "m",
+        "align": "left"
+      },
+      "data": {
+        "text": "Tell us about allergies when you book. Most dishes can be adapted."
+      },
+      "sample": true,
+      "origin": "table-menu-daily/notice"
+    },
+    {
+      "id": "nv738d7q53",
+      "type": "cta",
+      "role": "cta",
+      "variant": "card",
+      "style": {
+        "bg": "none",
+        "width": "normal",
+        "space": "m",
+        "align": "left"
+      },
+      "data": {
+        "heading": "Book a table",
+        "body": "Walk-ins welcome at the bar.",
+        "buttons": [
+          {
+            "label": "Book a table",
+            "href": "@booking"
+          },
+          {
+            "label": "Call us",
+            "href": "@phone"
+          }
+        ]
+      },
+      "sample": true,
+      "origin": "table-menu-daily/cta"
+    }
+  ]
+}
