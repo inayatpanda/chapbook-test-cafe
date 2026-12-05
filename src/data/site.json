@@ -4,7 +4,7 @@
   "tagline": "",
   "description": "",
   "url": "https://chapbook-test-cafe.pages.dev/",
-  "defaultTheme": "shopfront",
+  "defaultTheme": "table",
   "postBadges": "icon",
   "core": "tori",
   "nav": [
@@ -43,7 +43,8 @@
       {
         "id": "table-menu-daily-flatbread-whipped-feta",
         "name": "Bacon roll",
-        "price": "£4.50"
+        "price": "$5",
+        "paymentUrl": "https://paypal.me/chapbooktest"
       },
       {
         "id": "table-menu-daily-burrata-blood-orange-ba",
