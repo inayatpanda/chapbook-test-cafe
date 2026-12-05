@@ -1,10 +1,10 @@
 {
-  "name": "",
+  "name": "Chapbook Test Cafe",
   "masthead": "Chapbook Test Cafe",
   "tagline": "",
   "description": "",
   "url": "https://chapbook-test-cafe.pages.dev/",
-  "defaultTheme": "table",
+  "defaultTheme": "shopfront",
   "postBadges": "icon",
   "core": "tori",
   "nav": [
@@ -43,8 +43,7 @@
       {
         "id": "table-menu-daily-flatbread-whipped-feta",
         "name": "Bacon roll",
-        "price": "$5",
-        "paymentUrl": "https://paypal.me/chapbooktest"
+        "price": "£4.50"
       },
       {
         "id": "table-menu-daily-burrata-blood-orange-ba",
@@ -93,8 +92,6 @@
         "name": "Fresh orange juice",
         "price": "£2.90"
       }
-    ],
-    "email": "dev@example.com",
-    "bookingUrl": "https://example.com/no-such-booking-page"
+    ]
   }
 }
