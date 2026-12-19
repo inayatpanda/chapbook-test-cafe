@@ -196,9 +196,13 @@ export const PAY_HOSTS = [
 export function payPage(href) {
   let u;
   try { u = new URL(String(href ?? '').trim()); } catch { return null; }
-  if (u.protocol !== 'https:' || u.username || u.password) return null;
+  // No port: a payment service's page never has one (round D, payments review N1).
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
   const host = u.hostname.toLowerCase().replace(/\.$/, ''), path = u.pathname || '/';
-  const hit = PAY_HOSTS.find((h) => h.host === host && path.toLowerCase().startsWith(h.path || '/')
+  // A path without a slash at its end ("/donate") must be the whole path or be followed by one
+  // ("/donate/"), never "/donatexyz" (review N2).
+  const under = (p, at) => (at.endsWith('/') ? p.startsWith(at) : p === at || p.startsWith(`${at}/`));
+  const hit = PAY_HOSTS.find((h) => h.host === host && under(path.toLowerCase(), h.path || '/')
     && (h.query ? h.query.some((q) => u.searchParams.get(q)) : path.length > (h.path || '/').length));
   if (!hit) return null;
   return { name: hit.name, test: !!hit.test || (hit.name === 'Stripe' && /^\/test_/i.test(path)) };
@@ -341,6 +345,9 @@ export const BLOCK_TYPES = {
     fields: {
       kicker: L(100, 'Short label'), heading: HEAD, rotate: { ...L(160, 'Changing words', 'e.g. brands, websites, films'), panel: true, hint: 'A few words with commas between them. They take turns at the end of the heading.' }, word: L(12, 'Big word', 'e.g. Fresh'), intro: R(1200, 'Introduction'), picture: PIC(), pictures: { kind: 'pictures', max: 6, label: 'More photos' },
       video: { kind: 'video', label: 'Video' }, buttons: BTNS(2), details: { kind: 'bool', label: 'Show opening hours, address and phone' },
+      // A Thank you page's line to the dated classes (round D, T1). Only a Thank you page's opening
+      // draws it, so the app shows this switch only there (`onlyRole`).
+      noDates: { kind: 'bool', label: 'Leave out the line to your dates', onlyRole: 'thanks' },
       // A booking bar under the buttons: a date (and how many people), then one button that opens
       // the booking page, WhatsApp or an email with the request written out. The page never sends
       // anything itself.

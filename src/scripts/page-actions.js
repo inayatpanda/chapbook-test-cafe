@@ -35,6 +35,12 @@ export function isoToday(now = new Date()) {
 }
 
 // ---- signature sections: the pure parts ------------------------------------------------------
+// A pay button's address: a payment page the website recognises (schema.mjs PAY_HOSTS), by host.
+const PAY_HREF = /^https:\/\/(?:(?:buy|book|donate)\.stripe\.com|(?:www\.)?paypal\.me|(?:www\.)?(?:sandbox\.)?paypal\.com|pay\.sumup\.com|(?:sandbox\.)?square\.link|checkout\.square\.site)\//i;
+export const isPayHref = (href) => PAY_HREF.test(String(href ?? ''));
+// Whether a button (its box on screen) is under the phone Book bar, which covers the last `barH`
+// pixels of a screen `screenH` tall (round D, payments walk P15).
+export const underBar = (r, screenH, barH) => r.bottom > screenH - barH && r.top < screenH;
 // What a number of spaces is called: "6 spaces left", "Last 2", "Last space", "Full".
 export const spacesText = (left) => (!(left > 0) ? 'Full' : left === 1 ? 'Last space' : left === 2 ? 'Last 2' : `${Math.floor(left)} spaces left`);
 // Whether a line of opening hours ("Mon to Fri", "Saturday", "Tue, Thu and Sat", "Every day")
@@ -323,7 +329,8 @@ export function seatsOn(slots, day) {
 }
 
 // A currency written as a sign (£, €, $…) or a code (GBP, kr…). Codes that mean one sign are
-// read as that sign, so "£5" and "5 GBP" are the same currency.
+// read as that sign, so "£5" and "5 GBP" are the same currency. The code itself is kept too
+// (`code`), because "$" alone could be one of several dollars and "USD" cannot (round D review F1).
 const CODES = 'GBP|EUR|USD|AUD|CAD|NZD|CHF|SEK|NOK|DKK|ISK|PLN|CZK|HUF|JPY|INR|ZAR|kr|zł|Kč|Ft|Rs|R';
 const AS_SIGN = { GBP: '£', EUR: '€', USD: '$', JPY: '¥', INR: '₹', RS: '₹' };
 const MARK = String.raw`\p{Sc}|(?:${CODES})(?![\p{L}])`;
@@ -363,7 +370,8 @@ export function parsePrice(text) {
   if (!m || (m[1] && m[3])) return { pence: null, sign: '', free: false };
   const pence = amountOf(m[2]);
   if (pence === null) return { pence: null, sign: '', free: false };
-  return { pence, sign: markOf(m[1] || m[3] || ''), free: pence === 0 };
+  const typed = String(m[1] || m[3] || '').toUpperCase();
+  return { pence, sign: markOf(m[1] || m[3] || ''), code: /^[A-Z]{3}$/.test(typed) ? typed : '', free: pence === 0 };
 }
 // 1900 pence and "£" → "£19"; 1950 → "£19.50"; 125000 → "£1,250". A code goes after: "1,500 kr".
 export function formatMoney(pence, sign = '') {
@@ -376,7 +384,8 @@ export const clampQty = (n) => Math.max(0, Math.min(99, Math.round(Number(n)) ||
 // and their currency is the one they share; if they do not share one there is no single total.
 export function orderTotal(lines) {
   let pence = 0, count = 0, onRequest = 0, priced = 0;
-  const signs = new Set();
+  const signs = new Set(), codes = new Set();
+  let unsure = false;
   for (const l of lines) {
     const qty = clampQty(l.qty);
     if (!qty) continue;
@@ -385,22 +394,30 @@ export function orderTotal(lines) {
     if (p.pence === null) { onRequest += qty; continue; }
     priced += qty; pence += p.pence * qty;
     if (p.sign && p.pence) signs.add(p.sign);
+    // The currency known for certain: a typed code, or £ or €. A bare "$", "¥", "kr" or a number
+    // with no currency could be more than one (round D review N4).
+    const sure = p.code || (p.sign === '£' ? 'GBP' : p.sign === '€' ? 'EUR' : '');
+    if (p.pence) { if (sure) codes.add(sure); else unsure = true; }
   }
-  return { pence, sign: [...signs][0] || '', count, onRequest, priced, mixed: signs.size > 1 };
+  // `code`: the one currency every chosen price is known to be in ("GBP", "USD"), or '' when any
+  // of them is not known for certain.
+  return { pence, sign: [...signs][0] || '', code: codes.size === 1 && !unsure ? [...codes][0] : '', count, onRequest, priced, mixed: signs.size > 1 || codes.size > 1 };
 }
 // A PayPal.me link with no amount in it (paypal.me/name) is given the order's total, so the
 // customer does not have to type it: paypal.me/name/19.50GBP. Only a single total in a currency
-// that is known for certain and that PayPal takes is filled in. A "$" or "¥" could be one of
-// several currencies, and a price with no currency could be anything, so with those, with
-// anything priced on request, or with no total, the link stays exactly as it was pasted, and so
-// does every other kind of pay link.
+// that is known for certain and that PayPal takes is filled in, always with its code: "£", "€"
+// or a typed code ("12 USD" gives /12.00USD). An amount without a code is asked for in the
+// PayPal account's own currency, perhaps pounds, so a bare "$" (any of several dollars), "¥"
+// (yen or yuan), "kr" or a price with no currency never goes on the link (round D reviews F1,
+// N4): with those, with anything priced on request, or with no total, the link stays exactly as
+// it was pasted and the visitor types the amount on PayPal, and so does every other pay link.
 const PAYPAL_ME = /^(https:\/\/(?:www\.)?(?:paypal\.me|paypal\.com\/paypalme))\/([A-Za-z0-9_.-]{1,40})\/?(\?[^#]*)?$/i;
 const PAYPAL_CODES = new Set(['AUD', 'BRL', 'CAD', 'CHF', 'CZK', 'DKK', 'EUR', 'GBP', 'HKD', 'HUF', 'ILS', 'JPY', 'MXN', 'MYR', 'NOK', 'NZD', 'PHP', 'PLN', 'SEK', 'SGD', 'THB', 'TWD', 'USD']);
 const WHOLE_ONLY = new Set(['JPY', 'HUF', 'TWD']);
 export function payWithTotal(href, t) {
   const m = PAYPAL_ME.exec(String(href || '').trim());
   if (!m || !t || t.mixed || t.onRequest || !t.priced || !(t.pence > 0)) return href;
-  const code = t.sign === '£' ? 'GBP' : t.sign === '€' ? 'EUR' : t.sign;
+  const code = t.code || '';
   if (!PAYPAL_CODES.has(code)) return href;
   const amount = WHOLE_ONLY.has(code) ? String(Math.round(t.pence / 100)) : (t.pence / 100).toFixed(2);
   return `${m[1]}/${m[2]}/${amount}${code}${m[3] || ''}`;
@@ -695,6 +712,21 @@ export function initPageActions(doc = document, win = window, { open, preview = 
       // while the strip itself is (its own Book button is there), and over the foot of the page.
       for (const el of [section, root.querySelector('.cb-opening'), doc.querySelector('footer.site-footer, body > footer')]) if (el) io.observe(el);
       undo.push(() => io.disconnect());
+    }
+    // Never over a pay button (round D, payments walk P15): while one is in the strip of screen
+    // the bar covers, the bar steps away, and it comes back once the button has moved up.
+    const pays = [...root.querySelectorAll('a.cb-btn[href]')].filter((a) => !bar.contains(a) && (a.classList.contains('cb-pl-pay') || isPayHref(a.getAttribute('href'))));
+    if (pays.length) {
+      let queued = false;
+      const check = () => {
+        queued = false;
+        const h = win.innerHeight || doc.documentElement.clientHeight, barH = (bar.offsetHeight || 72) + 8;
+        if (pays.some((a) => underBar(a.getBoundingClientRect(), h, barH))) hidden.add('pay'); else hidden.delete('pay');
+        sync();
+      };
+      const soon = () => { if (!queued) { queued = true; (win.requestAnimationFrame || ((f) => clock.setTimeout(f, 16)))(check); } };
+      on(win, 'scroll', soon, { passive: true }); on(win, 'resize', soon);
+      check();
     }
     sync();
   }
