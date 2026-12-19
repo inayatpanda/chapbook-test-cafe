@@ -6,7 +6,6 @@ tags: []
 accent: "#6f1d2b"
 template: "newsprint"
 draft: true
-publishAt: 2026-12-26T10:00:00.000Z
 ---
 
 ## Christmas Eve hours
