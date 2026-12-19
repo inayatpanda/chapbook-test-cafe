@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "credits": {
+    "b3.jpg": {
+      "credit": "“Coffee Cafe” by Leeroy, CC0 1.0, via StockSnap",
+      "creditLinks": [
+        {
+          "text": "Coffee Cafe",
+          "href": "https://stocksnap.io/photo/coffee-cafe-ME0VNF7K74"
+        },
+        {
+          "text": "Leeroy",
+          "href": "https://www.lifeofpix.com"
+        },
+        {
+          "text": "CC0 1.0",
+          "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "licence": true
+        }
+      ],
+      "creditLicence": "cc0",
+      "creditRequires": []
+    }
+  }
+}
